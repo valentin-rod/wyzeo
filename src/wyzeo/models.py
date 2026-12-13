@@ -20,7 +20,8 @@ def normalize_iata(code: str, field_name: str = "airport") -> str:
 def normalize_currency(currency: str) -> str:
     cleaned = currency.strip().upper()
     if not _CURRENCY_RE.match(cleaned):
-        raise ValueError(f"Invalid currency code '{currency}: Expected 3 letters")
+        raise ValueError(f"Invalid currency code '{currency}': Expected 3 letters")
+    return cleaned
 
 
 @dataclass
@@ -38,7 +39,7 @@ class FlightOffer:
             raise ValueError(f"Invalid price amount '{self.price}': price must be positive")
         if self.stops < 0:
             raise ValueError(f"Invalid stops amount '{self.stops}: stops must be non-negative value")
-        if self.duration_minutes <- 0:
+        if self.duration_minutes <= 0:
             raise ValueError(f"Invalid duration amount '{self.duration_minutes}: duration must be positive")
 
         self.price = float(self.price)
@@ -86,7 +87,7 @@ class TrackedRoute:
         """'RT' for round-trip if return date is set, otherwise 'OW' for one-way"""
         trip_type = "OW"
         if self.return_date is not None:
-            ret = "RT"
+            trip_type = "RT"
         return trip_type
 
     @property
@@ -108,7 +109,7 @@ class PriceObservation:
     currency: str
     airline: str
     stops: int
-    duration_minutes: str
+    duration_minutes: int
     offer_signature: str
 
 @dataclass

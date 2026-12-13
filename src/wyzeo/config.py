@@ -14,9 +14,9 @@ class Settings:
 
 def load_settings(env_file: str | Path | None = None) -> Settings:
     if env_file is not None:
-        load_dotenv(env_file)
+        load_dotenv(env_file, override=True)
     else:
-        load_dotenv()
+        load_dotenv(override=True)
 
     token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
     if not token:

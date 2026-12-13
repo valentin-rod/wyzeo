@@ -4,4 +4,4 @@ matplotlib>=3.8
 python-dotenv>=1.0
 pytest>=8.0
 pytest-asyncio>=0.23
-fast-flights
+fast-flights>=3.1.0
