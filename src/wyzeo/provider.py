@@ -19,6 +19,7 @@ from fast_flights.parser import _parse_time
 from primp import Client
 from selectolax.lexbor import LexborHTMLParser
 
+from wyzeo import FlightSearchError
 from wyzeo.models import FlightOffer, normalize_currency, normalize_iata, utc_now
 
 _EU_CONSENT_COOKIES = {
